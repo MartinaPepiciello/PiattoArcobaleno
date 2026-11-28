@@ -9,14 +9,14 @@ Runs as a Cloudflare Worker (static files + a small API) with a Cloudflare D1 da
 ## What's in the app
 
 - **Calendario**: a month view (week starts on Monday). Each thing eaten shows up in its day as a colored icon (on a wide screen, as a small labeled event). Tap a day to see its list below; tap an item to edit or delete it.
-- **+**: pick one of nine categories, the number of portions (default 1; any number such as 0,5 or 1,3, with ½ / 1 / 1½ / 2 shortcuts) and an optional short note. The day can be changed too.
+- **+**: pick one of ten categories, the number of portions (default 1; any number such as 0,5 or 1,3, with ½ / 1 / 1½ / 2 shortcuts) and an optional short note. The day can be changed too.
 - **Statistiche**: a bar chart per category for the last 7 days, the last 30 days or a custom range, counting portions or number of times. Tap a bar for the daily and weekly average.
 - **Promemoria** (bell icon at the top): an optional daily notification at a time you choose, set per device. "Mandami una notifica di prova" sends one right away to check it works.
   - Android: works from Chrome.
   - iPhone/iPad (iOS 16.4+): first add the app to the Home Screen (Share → Add to Home Screen), open it from there, then turn the reminder on.
 - Installable on the phone's home screen.
 
-Categories: carne rossa 🥩, carne bianca 🍗, pesce 🐟, latticini 🧀, farinacei 🍝, frutta 🍎, verdura 🥦, legumi 🫘, malefatte 🍩. They're defined in `public/app.js` (`CATS`) and `src/worker.js`.
+Categories: carne rossa 🥩, carne bianca 🍗, pesce 🐟, latticini 🧀, farinacei integrali 🌾, farinacei raffinati 🍝, frutta 🍎, verdura 🥦, legumi 🫘, malefatte 🍩. They're defined in `public/app.js` (`CATS`) and `src/worker.js`.
 
 ## Files
 
@@ -50,6 +50,11 @@ npm run deploy
 ## Later changes
 
 `npm run deploy` again.
+
+Database changes live in `migrations/`. Run each one once on the live database, e.g.
+```bash
+npx wrangler d1 execute piatto-arcobaleno --remote --file=migrations/2026-11-28-farinacei.sql
+```
 
 ## Local development
 

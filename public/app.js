@@ -6,13 +6,17 @@ const CATS = [
   { k: 'carne-bianca', name: 'Carne bianca', icon: '🍗', color: '#ee8a3c' },
   { k: 'pesce',        name: 'Pesce',        icon: '🐟', color: '#2f7fd0' },
   { k: 'latticini',    name: 'Latticini',    icon: '🧀', color: '#d6a91e' },
-  { k: 'farinacei',    name: 'Farinacei',    icon: '🍝', color: '#b8732a' },
+  { k: 'farinacei-integrali', name: 'Farinacei integrali', icon: '🌾', color: '#7a5634' },
+  { k: 'farinacei-raffinati', name: 'Farinacei raffinati', icon: '🍝', color: '#b8732a' },
   { k: 'frutta',       name: 'Frutta',       icon: '🍎', color: '#e0609a' },
   { k: 'verdura',      name: 'Verdura',      icon: '🥦', color: '#3a9d5a' },
   { k: 'legumi',       name: 'Legumi',       icon: '🫘', color: '#8a5fd0' },
   { k: 'malefatte',    name: 'Malefatte',    icon: '🍩', color: '#14a0a0' },
 ];
 const CAT = Object.fromEntries(CATS.map((c) => [c.k, c]));
+// Vecchie categorie: "farinacei" ora è "farinacei-raffinati" (per i dati ancora in memoria sul telefono).
+const OLD_CATS = { farinacei: 'farinacei-raffinati' };
+const fixCat = (e) => (OLD_CATS[e.cat] ? { ...e, cat: OLD_CATS[e.cat] } : e);
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -76,7 +80,7 @@ async function loadRange(from, to) {
     const data = await res.json();
     if (who !== me) return false;
     for (const [id, e] of entries) if (e.day >= from && e.day <= to && !e.pending) entries.delete(id);
-    for (const e of data.entries) if (!entries.get(e.id)?.pending) entries.set(e.id, e);
+    for (const e of data.entries.map(fixCat)) if (!entries.get(e.id)?.pending) entries.set(e.id, e);
     saveCache();
     return true;
   } catch {
@@ -483,7 +487,7 @@ function login(name) {
   if (!name) return;
   me = name;
   store.set('nick', name);
-  entries = new Map((store.get('e:' + idOf(name)) || []).filter((e) => !e.pending).map((e) => [e.id, e]));
+  entries = new Map((store.get('e:' + idOf(name)) || []).filter((e) => !e.pending).map(fixCat).filter((e) => CAT[e.cat]).map((e) => [e.id, e]));
   $('#who-name').textContent = name;
   $('#who-name2').textContent = name;
   selDay = today();

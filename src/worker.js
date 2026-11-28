@@ -10,7 +10,9 @@
 //   POST   /api/push/test                       -> { endpoint } sends one reminder right away
 // Every 5 minutes (cron) the reminders that are due are sent.
 
-const CATS = ['carne-rossa', 'carne-bianca', 'pesce', 'latticini', 'farinacei', 'frutta', 'verdura', 'legumi', 'malefatte'];
+const CATS = ['carne-rossa', 'carne-bianca', 'pesce', 'latticini', 'farinacei-integrali', 'farinacei-raffinati', 'frutta', 'verdura', 'legumi', 'malefatte'];
+// Old keys still sent by app versions cached on a phone: "farinacei" is now "farinacei-raffinati".
+const OLD_CATS = { farinacei: 'farinacei-raffinati' };
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -41,7 +43,7 @@ async function listEntries(env, name, from, to) {
 }
 
 async function putEntry(env, name, id, body) {
-  const cat = String(body.cat ?? '');
+  const cat = OLD_CATS[body.cat] ?? String(body.cat ?? '');
   const portions = Math.round(Number(body.portions) * 100) / 100;
   const note = String(body.note ?? '').replace(/\s+/g, ' ').trim().slice(0, 140);
   if (!isDay(body.day) || !CATS.includes(cat) || !(portions > 0 && portions <= 50)) {
