@@ -268,18 +268,17 @@ input:focus { border-color: var(--ink); }
 .date-row { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink-soft); margin: 6px 0 12px; }
 .date-row input { flex: 1; padding: 9px 12px; font-size: 16px; }
 
-.cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
 .cat {
   --c: #999;
-  border: 2px solid transparent; background: var(--card); border-radius: 14px; padding: 10px 4px 8px;
-  display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: var(--shadow);
-  font-weight: 800; font-size: 13px; transition: transform .08s;
+  border: 2px solid transparent; background: var(--card); border-radius: 14px; padding: 6px 8px;
+  display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); text-align: left; line-height: 1.15;
+  font-weight: 800; font-size: 14px; transition: transform .08s;
 }
 .cat .ico {
-  width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 26px;
+  width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; font-size: 22px;
   background: color-mix(in srgb, var(--c) 16%, white);
 }
-.cat:last-child:nth-child(3n + 1) { grid-column: 1 / -1; } /* 10 categories: the last one gets its own row */
 .cat:active { transform: scale(.96); }
 .cat.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, white); }
 .cat.on .ico { background: var(--c); }
